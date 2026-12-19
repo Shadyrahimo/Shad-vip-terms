@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460">
+<defs>
+<linearGradient id="body" x2=".8" y2="1"><stop stop-color="#b476ff"/><stop offset=".28" stop-color="#7534c2"/><stop offset=".75" stop-color="#40147e"/><stop offset="1" stop-color="#21084e"/></linearGradient>
+<linearGradient id="gold" x2=".9" y2=".4"><stop stop-color="#bd691a"/><stop offset=".28" stop-color="#ffdc81"/><stop offset=".5" stop-color="#fff2be"/><stop offset=".72" stop-color="#eda435"/><stop offset="1" stop-color="#ffdd89"/></linearGradient>
+<linearGradient id="edge" x2=".4" y2="1"><stop stop-color="#f7ccff"/><stop offset=".55" stop-color="#a960ff"/><stop offset="1" stop-color="#381070"/></linearGradient>
+<filter id="shadow" x="-40%" y="-50%" width="190%" height="230%"><feDropShadow dx="0" dy="13" stdDeviation="12" flood-color="#100328" flood-opacity=".75"/></filter>
+<g id="coin"><circle r="38" cy="5" fill="#a45a15"/><circle r="38" fill="url(#gold)" stroke="#ffebac" stroke-width="2"/><circle r="30" fill="#e99c35" stroke="#b97020" stroke-width="2"/><text y="17" fill="url(#gold)" font-family="Arial" font-weight="bold" font-size="48" text-anchor="middle">$</text></g>
+<path id="star" fill="#ffe6a7" d="M0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0Q-1-1 0-16"/>
+</defs>
+<g fill="none" stroke="#cb94ff" stroke-opacity=".25" transform="rotate(-24 280 238)"><ellipse cx="280" cy="238" rx="290" ry="127"/><ellipse cx="280" cy="238" rx="310" ry="143" stroke-dasharray="3 7"/></g>
+<g transform="rotate(-9 270 250)" filter="url(#shadow)">
+<rect x="106" y="118" width="341" height="252" rx="35" fill="#260a53" stroke="url(#edge)" stroke-width="6"/>
+<g transform="rotate(-14 260 180)">
+<rect x="141" y="69" width="261" height="174" rx="20" fill="url(#gold)" stroke="#fff1be" stroke-width="3"/>
+<path d="M142 111h259" stroke="#51295a" stroke-width="28"/>
+</g>
+<g transform="rotate(6 300 150)"><rect x="160" y="122" width="269" height="151" rx="18" fill="#ab72ef" stroke="#ebcdff" stroke-width="3"/><path d="M179 143h126" stroke="#592c92" stroke-width="8" stroke-linecap="round"/></g>
+<rect x="94" y="163" width="354" height="222" rx="34" fill="#290855" stroke="#6229a4" stroke-width="4"/>
+<rect x="92" y="156" width="354" height="218" rx="34" fill="url(#body)" stroke="url(#edge)" stroke-width="5"/>
+<rect x="106" y="170" width="326" height="190" rx="24" fill="none" stroke="#e2baff" stroke-opacity=".55" stroke-dasharray="6 5"/>
+<g filter="url(#shadow)"><rect x="354" y="226" width="110" height="73" rx="21" fill="#291050" stroke="url(#gold)" stroke-width="4"/><circle cx="389" cy="262" r="15" fill="url(#gold)"/></g>
+</g>
+<use href="#coin" transform="translate(455 89) rotate(18) scale(.92 1)"/>
+<use href="#coin" transform="translate(98 353) rotate(-25) scale(1.12 1.25)"/>
+<use href="#star" x="90" y="131"/><use href="#star" x="401" y="386"/><use href="#star" x="317" y="45"/><use href="#star" transform="translate(513 210) scale(.65)"/>
+</svg>
