@@ -14,14 +14,15 @@ header{height:86px;border-bottom:1px solid #ffffff18}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 nav{gap:36px;font-size:16px}
 strong{display:flex;align-items:center;font:900 21px Arial;letter-spacing:1px;color:#ffda8e}
-strong img{width:58px;mix-blend-mode:screen}
+header{flex-direction:row-reverse}
+strong img{width:58px}
 button,.btn{display:inline-block;background:#ffffff06;border:1px solid #ffffff30;border-radius:13px;padding:10px 22px;font:700 16px/1.7 Tajawal,Arial;color:white}
 .gold,[aria-current=step]{background:linear-gradient(120deg,#ffe4a5,#f9ad39);color:#261408;border-color:#ffcd73}
 a:hover,button:hover,summary:hover{filter:brightness(1.18);text-decoration:underline}
 .hero,article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%}
 .hero{padding:46px 0}
 .art{position:relative;isolation:isolate;text-align:center;background:radial-gradient(ellipse,#8f38d680,transparent 68%);direction:ltr}
-.art img{width:83%;mix-blend-mode:screen;display:block;margin:auto}
+.art img{width:83%;display:block;margin:auto}
 .art:before,.art:after{content:"";position:absolute;inset:30% 1%;border:1px solid #c490ff70;transform:rotate(-23deg);border-radius:100%;z-index:-1;box-shadow:0 0 28px #ad40ff40}
 .art:after{transform:rotate(23deg);border-color:#ffcf8245}
 h1,h2,h3{line-height:1.32;margin:12px 0;font-weight:900}
@@ -40,6 +41,9 @@ article{background:linear-gradient(120deg,#271737,#16111f);border:1px solid #422
 h3{font-size:29px}
 #zoom{padding:0;overflow:hidden;justify-self:center;max-width:320px;width:100%;cursor:zoom-in}
 #zoom img,dialog img{display:block;width:100%}
+#shots{display:grid;aspect-ratio:3/4;background:#0c0914}
+#shots img{grid-area:1/1;opacity:0}
+#shots img.active{opacity:1}
 dialog{background:#181123;border:1px solid #674980;padding:6px;width:min(94vw,65vh);border-radius:15px}
 dialog::backdrop{background:#06030bee}
 dialog button{position:sticky;top:0;background:#352548}
@@ -58,7 +62,7 @@ article{padding:20px}article>div{width:100%}
 }
 </style>
 <header>
-<strong><img src="assets/0.png" alt="">SHAD-VIP</strong>
+<strong dir="ltr"><img src="assets/0.png" alt="">SHAD-VIP</strong>
 <nav><a href="#before">قبل أن تبدأ</a><a href="#guide">خطوات الإيداع</a><a href="#faq">الأسئلة الشائعة</a></nav>
 <a class="btn" href="https://shad-vip.store/">زيارة المتجر ↖</a>
 </header>
@@ -85,7 +89,7 @@ article{padding:20px}article>div{width:100%}
 <div aria-live="polite"><small id="count"></small><h3></h3><p id="description"></p></div>
 <div class="row"><button id="prev">→ السابقة</button><button class="gold" id="next">التالية ←</button></div>
 </div>
-<button id="zoom"><img id="shot" alt="">⤢　تكبير الصورة</button>
+<button id="zoom"><span id="shots"></span>⤢　تكبير الصورة</button>
 </article>
 </section>
 <section id="faq">
@@ -111,6 +115,19 @@ const steps = [
 const find = selector => document.querySelector(selector);
 const dialog = find('dialog');
 let current = 0;
+const shots = steps.map(([title], i) => {
+ const image = new Image(960,1280);
+ image.style.height = 'auto';
+ image.alt = title;
+ image.fetchPriority = i < 2 ? 'high' : 'low';
+ image.src = 'assets/'+(i+1)+'.webp';
+ image.onerror = () => {
+   image.onerror = null;
+   image.src = 'assets/'+(i+1)+'.png';
+ };
+ find('#shots').append(image);
+ return image;
+});
 const buttons = steps.map(([title], i) => {
  const button = document.createElement('button');
  button.textContent = i+1;
@@ -126,16 +143,19 @@ function show(i) {
  find('#count').textContent = 'الخطوة '+(i+1)+' من '+steps.length;
  find('h3').textContent = steps[i][0];
  find('#description').textContent = steps[i][1];
- find('#shot').src = 'assets/'+(i+1)+'.png';
- find('#shot').alt = steps[i][0];
+ shots.forEach((image,index) => {
+   image.classList.toggle('active',index===i);
+   image.setAttribute('aria-hidden',String(index!==i));
+ });
+ shots[i].fetchPriority = 'high';
  find('#prev').disabled = !i;
  find('#next').textContent = i===6 ? 'العودة للبداية' : 'التالية ←';
 }
 find('#prev').onclick = () => show(current-1);
 find('#next').onclick = () => show((current+1)%steps.length);
 find('#zoom').onclick = () => {
- find('dialog img').src = find('#shot').src;
- find('dialog img').alt = find('#shot').alt;
+ find('dialog img').src = shots[current].src;
+ find('dialog img').alt = shots[current].alt;
  dialog.showModal();
 };
 find('dialog button').onclick = () => dialog.close();
