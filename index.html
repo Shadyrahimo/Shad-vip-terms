@@ -186,6 +186,23 @@ footer a:active{transform:scale(.98)}
  .footer-actions{flex-direction:column;margin-top:12px}
  .footer-actions a{justify-content:center;width:100%}
 }
+
+#video{padding-top:30px}
+.video-panel{background:linear-gradient(110deg,#181222,#2b1844);border:1px solid #4d3463;border-radius:20px;overflow:hidden}
+.video-heading{display:flex;align-items:center;gap:16px;padding:22px}
+.video-heading>svg{width:50px;height:50px;flex:none;color:#ffcf78;background:#ffcf7814;border-radius:15px;padding:11px}
+.video-heading h2{font-size:20px;margin:0}
+.video-heading p,#guide .example{font-size:14px;margin:4px 0 0;line-height:1.8}
+.video-heading a{margin-inline-start:auto;font-size:14px;color:#ffcf78;white-space:nowrap}
+#player{display:block;width:100%;aspect-ratio:16/9;border:none;background:#090710}
+#guide .example{color:#ded2f4;border-inline-start:3px solid #ffc869;padding-inline-start:12px}
+@media(max-width:740px){
+ .video-heading{padding:16px;gap:12px;flex-wrap:wrap}
+ .video-heading div{flex:1;min-width:155px}
+ .video-heading h2{font-size:17px}
+ .video-heading a{margin:0}
+ #player{min-height:200px}
+}
 </style>
 <header id="top">
 <strong dir="ltr"><img src="assets/0.png" alt="">SHAD-VIP</strong>
@@ -197,7 +214,7 @@ footer a:active{transform:scale(.98)}
 <div>
 <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h16v12H5a3 3 0 0 1-3-3V6m19 7h-6v4h6"/></svg> دليل شحن الرصيد</small>
 <h1>الإيداع عبر<br><em>شام كاش</em></h1>
-<p>تعلّم كيف تشحن محفظتك في <bdi>Shad-Vip</bdi> بالدولار، من إنشاء الفاتورة حتى تأكيد وصول الرصيد.</p>
+<p>تعلّم كيف تشحن محفظتك في <bdi>Shad-Vip</bdi> بالليرة السورية أو بالدولار الأمريكي، من إنشاء الفاتورة حتى تأكيد وصول الرصيد.</p>
 <a class="btn gold" href="#guide">ابدأ الخطوات <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="btn" href="#before">قبل التحويل</a>
 </div>
 <div class="art" aria-hidden="true"><img src="assets/wallet.svg" alt=""><img class="seal" src="assets/0.png" alt=""></div>
@@ -206,12 +223,23 @@ footer a:active{transform:scale(.98)}
 <p>حدّث تطبيق شام كاش من <a href="https://shamcash.sy/"><b>الموقع الرسمي shamcash.sy <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></b></a> وتجنّب الروابط المقلّدة. تأكد من كفاية رصيدك.</p>
 <ul class="rules">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3l4 2 3-2 3 2 4-2v18l-4-2-3 2-3-2ZM9 10h6m-6 4h4"/></svg><div><b>أنشئ الفاتورة أولًا</b>أنشئ فاتورة جديدة قبل كل تحويل، وأكمل التحقق خلال 15 دقيقة.</div></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg><div><b>طابق المبلغ والعملة</b>أرسل المبلغ نفسه بالدولار إلى العنوان الظاهر في فاتورتك فقط.</div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2"/></svg><div><b>طابق المبلغ والعملة</b>حوّل المبلغ نفسه بعملة الفاتورة إلى العنوان الظاهر فيها فقط.</div></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m-3-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0m2 4 2 2 4-5"/></svg><div><b>أظهر اسم المرسل</b>اترك خيار إخفاء التحويل معطّلًا وخانة الملاحظة فارغة.</div></li>
 </ul>
 </section>
+<section id="video" aria-labelledby="video-title">
+ <div class="video-panel">
+  <div class="video-heading">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg>
+   <div><h2 id="video-title">شرح الإيداع بالفيديو</h2>
+   <p id="video-note">الفيديو قريبًا. يمكنك الآن متابعة الخطوات السبع بالصور.</p></div>
+   <a id="watch" href="#guide">انتقل إلى الصور ←</a>
+  </div>
+ </div>
+</section>
 <section id="guide">
 <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg> خطوات الإيداع بالصور</h2>
+<p class="example">الصور تعرض مثالًا بالدولار الأمريكي. عند الإيداع بالليرة السورية، اختر الليرة في الفاتورة وفي تطبيق شام كاش.</p>
 <div id="steps" role="group" aria-label="اختر الخطوة"></div>
 <article>
 <div>
@@ -225,7 +253,7 @@ footer a:active{transform:scale(.98)}
 <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></svg> الأسئلة الشائعة</h2>
 <details><summary>متى يُضاف الرصيد؟</summary><p>عند تفعيل التحقق الآلي، يُضاف عادةً خلال ثوانٍ من نجاح التحقق. في الوضع اليدوي تنتظر موافقة الإدارة.</p></details>
 <details><summary>حوّلت المبلغ ولم يصل الرصيد، ماذا أفعل؟</summary><p>راجع رقم العملية والمبلغ والعملة. إذا لم يظهر الرصيد، تواصل مع الدعم داخل المتجر وأرفق صورة الإيصال. لا تكرر التحويل.</p></details>
-<details><summary>ما عملة التحويل؟</summary><p>اختر الدولار الأمريكي (USD) في الفاتورة وفي شام كاش. قد تعرض الصفحة سعر الصرف بالليرة السورية عند الحاجة.</p></details>
+<details><summary>ما عملة التحويل؟</summary><p>يمكنك الإيداع بالليرة السورية (SYP) أو الدولار الأمريكي (USD). اختر العملة نفسها في الفاتورة وتطبيق شام كاش، وحوّل المبلغ المطابق للفاتورة.</p></details>
 <details><summary>هل أحتاج إلى توثيق حسابي؟</summary><p>تطلب بعض طرق الدفع توثيق الحساب. ستجد تنبيهًا في صفحة الإيداع إذا كان التوثيق مطلوبًا.</p></details>
 </section>
 </main>
@@ -246,11 +274,47 @@ footer a:active{transform:scale(.98)}
 </footer>
 <dialog aria-label="صورة الخطوة"><button>إغلاق <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img alt=""></dialog>
 <script>
+// ضع رابط فيديو يوتيوب هنا عند نشره.
+const youtubeUrl = '';
+function videoId(input) {
+ let url;
+ try { url = new URL(input); } catch { return null; }
+ if (url.protocol !== 'https:') return null;
+ let id;
+ if (url.hostname === 'youtu.be') id = url.pathname.slice(1);
+ else if (['youtube.com','www.youtube.com','m.youtube.com'].includes(url.hostname)) {
+   id = url.pathname === '/watch' ? url.searchParams.get('v') :
+     url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)\/?$/)?.[1];
+ }
+ return /^[a-zA-Z0-9_-]{11}$/.test(id || '') ? id : null;
+}
+const id = videoId(youtubeUrl);
+if (id) {
+ const video = document.createElement('iframe');
+ video.id = 'player';
+ video.title = 'شرح الإيداع عبر شام كاش في متجر Shad-Vip';
+ video.loading = 'lazy';
+ video.allowFullscreen = true;
+ video.allow = 'encrypted-media; picture-in-picture; fullscreen';
+ video.referrerPolicy = 'strict-origin-when-cross-origin';
+ video.src = 'https://www.youtube-nocookie.com/embed/' + id;
+ document.querySelector('.video-panel').append(video);
+ document.querySelector('#video-note').textContent = 'شاهد الشرح هنا أو افتحه على يوتيوب.';
+ const watch = document.querySelector('#watch');
+ watch.textContent = 'فتح في يوتيوب ↖';
+ watch.href = 'https://www.youtube.com/watch?v=' + id;
+ watch.target = '_blank';
+ watch.rel = 'noopener noreferrer';
+ const shortcut = document.querySelector('.hero a[href="#before"]');
+ shortcut.href = '#video';
+ shortcut.textContent = 'شاهد الفيديو';
+}
+
 const steps = [
  ['افتح محفظة المتجر','اضغط على رصيدك أعلى الصفحة واختر «شحن الرصيد». يمكنك أيضًا الضغط على اختصار «شام كاش» أسفل الشاشة للانتقال مباشرة إلى صفحة الإيداع.'],
  ['اختر شام كاش','من صفحة «طرق شحن الرصيد» اختر «شام كاش (تلقائي)». إذا استخدمت الاختصار وظهرت صفحة الفاتورة، انتقل للخطوة التالية.'],
- ['أنشئ فاتورة قبل التحويل','اختر الدولار الأمريكي وأدخل المبلغ الفعلي، ثم اضغط «إنشاء فاتورة». أبقِ الصفحة مفتوحة وأكمل التحقق خلال 15 دقيقة. انسخ عنوان المحفظة المكوّن من 32 خانة من فاتورتك فقط، أو امسح رمز QR الخاص بها من التطبيق.'],
- ['أرسل المبلغ من شام كاش','افتح التطبيق واضغط «إرسال». الصق العنوان أو امسح الرمز من فاتورتك. راجع المستلم واختر الدولار وأدخل المبلغ نفسه تمامًا. اترك الملاحظة فارغة وخيار إخفاء التحويل معطّلًا، ثم أكّد الإرسال.'],
+ ['أنشئ فاتورة قبل التحويل','اختر الليرة السورية أو الدولار الأمريكي وأدخل المبلغ الفعلي، ثم اضغط «إنشاء فاتورة». أبقِ الصفحة مفتوحة وأكمل التحقق خلال 15 دقيقة. انسخ عنوان المحفظة المكوّن من 32 خانة من فاتورتك فقط، أو امسح رمز QR الخاص بها من التطبيق.'],
+ ['أرسل المبلغ من شام كاش','افتح التطبيق واضغط «إرسال». الصق العنوان أو امسح الرمز من فاتورتك. راجع المستلم واختر عملة فاتورتك نفسها، سواء كانت الليرة السورية أو الدولار الأمريكي، وأدخل المبلغ المطابق لها. اترك الملاحظة فارغة وخيار إخفاء التحويل معطّلًا، ثم أكّد الإرسال.'],
  ['انسخ رقم العملية','بعد نجاح التحويل، افتح الإيصال أو سجل التحويلات. طابق المبلغ والوقت ثم انسخ رقم المعاملة الخاص بالتحويل الذي أرسلته. حجبنا بيانات المثال للخصوصية.'],
  ['تحقّق من التحويل','ارجع إلى الفاتورة المفتوحة والصق الرقم في حقل «رقم عملية التحويل». تأكد من تطابق المبلغ ثم اضغط «تحقق» وانتظر النتيجة دون إغلاق الصفحة. رمز الدفع في الصورة محجوب، استخدم فاتورتك فقط.'],
  ['تأكّد من وصول الرصيد','عند ظهور «تم شحن رصيدك بنجاح» اضغط «عرض رصيد المحفظة» وراجع المبلغ المضاف. إذا بقي الطلب قيد المراجعة، احتفظ بالإيصال حتى موافقة الإدارة.']
